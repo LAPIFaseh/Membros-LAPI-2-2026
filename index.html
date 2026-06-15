@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de Inscrição — LAPI/FASEH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1B3A8C;
+      --gold:    #B8973A;
+      --gold-lt: #D4AF5A;
+      --navy-lt: #EEF1F9;
+      --white:   #FFFFFF;
+      --text:    #1A1A2E;
+      --muted:   #6B7280;
+      --border:  #D1D5DB;
+      --error:   #DC2626;
+      --success: #059669;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #f0f3fb 0%, #faf8f2 50%, #f0f3fb 100%);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      color: var(--text);
+    }
+
+    .card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 4px 40px rgba(27,58,140,.10), 0 1px 4px rgba(27,58,140,.06);
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2260 100%);
+      padding: 2.5rem 2.5rem 2.2rem;
+      text-align: center;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 32px;
+      background: var(--white);
+      border-radius: 32px 32px 0 0;
+    }
+    .logo-svg {
+      width: 88px; height: 88px;
+      margin: 0 auto 1rem;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(184,151,58,.35));
+    }
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 700;
+      color: var(--white);
+      letter-spacing: .03em; line-height: 1.15;
+    }
+    .header-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 400; font-style: italic;
+      color: var(--gold-lt);
+      margin-top: .35rem; letter-spacing: .04em;
+    }
+    .header-tagline {
+      margin-top: 1rem;
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .18em;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+    }
+
+    /* ── BODY ── */
+    .body { padding: 2.5rem 2.5rem 2rem; }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 2rem;
+    }
+    .progress-steps {
+      display: flex; justify-content: space-between;
+      position: relative; margin-bottom: .5rem;
+    }
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 14px; left: 14px; right: 14px;
+      height: 2px; background: var(--border);
+      z-index: 0;
+    }
+    .progress-line {
+      position: absolute;
+      top: 14px; left: 14px;
+      height: 2px; background: var(--gold);
+      z-index: 1;
+      transition: width .4s ease;
+    }
+    .step-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 600;
+      color: var(--muted);
+      position: relative; z-index: 2;
+      transition: all .3s;
+      flex-shrink: 0;
+    }
+    .step-dot.active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .step-dot.done   { border-color: var(--gold); background: var(--gold); color: var(--white); }
+    .progress-labels {
+      display: flex; justify-content: space-between;
+    }
+    .step-lbl {
+      font-size: .62rem; color: var(--muted); font-weight: 500;
+      text-align: center; width: 28px; letter-spacing: .01em;
+      white-space: nowrap; transform: translateX(-50%);
+      margin-left: 14px;
+    }
+    .step-lbl:first-child { transform: none; margin-left: 0; }
+    .step-lbl:last-child  { transform: translateX(-100%); margin-left: 0; }
+
+    /* Seção label */
+    .section-label {
+      font-size: .68rem; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      padding-bottom: .45rem;
+      border-bottom: 1.5px solid #f0ead8;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 18px; height: 2px;
+      background: var(--gold); flex-shrink: 0;
+    }
+
+    /* Info box (explicação soft skills) */
+    .info-box {
+      background: linear-gradient(135deg, #fffbee, #f0f5ff);
+      border: 1.5px solid #e8d89a;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.1rem;
+      font-size: .82rem;
+      color: #374151;
+      line-height: 1.6;
+    }
+    .info-box strong { color: var(--navy); }
+    .info-box .info-title {
+      display: flex; align-items: center; gap: .4rem;
+      font-weight: 600; color: var(--navy);
+      margin-bottom: .4rem; font-size: .83rem;
+    }
+
+    .field-group { margin-bottom: 1.4rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+    label {
+      display: block;
+      font-size: .82rem; font-weight: 500;
+      color: var(--navy);
+      margin-bottom: .4rem; letter-spacing: .01em;
+    }
+    label .req { color: var(--gold); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="url"],
+    select, textarea {
+      width: 100%;
+      padding: .68rem .9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem; color: var(--text);
+      background: #fafafa;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      appearance: none; -webkit-appearance: none; outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27,58,140,.10);
+      background: var(--white);
+    }
+    textarea { resize: vertical; min-height: 88px; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%231B3A8C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right .85rem center;
+      padding-right: 2.4rem; cursor: pointer;
+    }
+
+    /* Input com prefixo @ */
+    .input-prefix-wrap {
+      display: flex; align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      background: #fafafa;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .input-prefix-wrap:focus-within {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27,58,140,.10);
+      background: var(--white);
+    }
+    .input-prefix {
+      padding: .68rem .75rem;
+      background: var(--navy-lt);
+      color: var(--navy);
+      font-size: .85rem; font-weight: 600;
+      border-right: 1.5px solid var(--border);
+      flex-shrink: 0; user-select: none;
+    }
+    .input-prefix-wrap input {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      border-radius: 0;
+      flex: 1;
+    }
+
+    /* Checkboxes */
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .55rem .75rem;
+    }
+    .check-item {
+      display: flex; align-items: flex-start;
+      gap: .55rem;
+      padding: .6rem .75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px; cursor: pointer;
+      transition: border-color .2s, background .2s;
+      user-select: none;
+    }
+    .check-item:hover { border-color: var(--gold); background: #fdf9ee; }
+    .check-item input[type="checkbox"] { display: none; }
+    .check-item input[type="checkbox"]:checked + .check-box {
+      background: var(--navy); border-color: var(--navy);
+    }
+    .check-item input[type="checkbox"]:checked + .check-box::after { opacity: 1; }
+    .check-item:has(input:checked) { border-color: var(--navy); background: var(--navy-lt); }
+    .check-box {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 5px; flex-shrink: 0;
+      position: relative; margin-top: 1px;
+      transition: background .2s, border-color .2s;
+    }
+    .check-box::after {
+      content: '';
+      position: absolute;
+      left: 4px; top: 1px;
+      width: 6px; height: 10px;
+      border: 2px solid var(--white);
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+      opacity: 0; transition: opacity .15s;
+    }
+    .check-text {
+      font-size: .82rem; font-weight: 400;
+      color: var(--text); line-height: 1.35;
+    }
+
+    /* Radio pills */
+    .radio-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .radio-item {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .45rem .85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 50px; cursor: pointer;
+      transition: border-color .2s, background .2s;
+      user-select: none;
+    }
+    .radio-item:hover { border-color: var(--gold); background: #fdf9ee; }
+    .radio-item input[type="radio"] { display: none; }
+    .radio-item:has(input:checked) { border-color: var(--navy); background: var(--navy-lt); }
+    .radio-dot {
+      width: 15px; height: 15px;
+      border: 1.5px solid var(--border); border-radius: 50%;
+      flex-shrink: 0; position: relative;
+      transition: border-color .2s;
+    }
+    .radio-item:has(input:checked) .radio-dot { border-color: var(--navy); }
+    .radio-item:has(input:checked) .radio-dot::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 7px; height: 7px;
+      border-radius: 50%; background: var(--navy);
+    }
+    .radio-text { font-size: .82rem; color: var(--text); }
+
+    /* Tag badge para cargo */
+    .cargo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem;
+    }
+    .cargo-item {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .55rem .65rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px; cursor: pointer;
+      transition: border-color .2s, background .2s;
+      user-select: none;
+    }
+    .cargo-item:hover { border-color: var(--gold); background: #fdf9ee; }
+    .cargo-item input[type="radio"] { display: none; }
+    .cargo-item:has(input:checked) { border-color: var(--navy); background: var(--navy-lt); }
+    .cargo-dot {
+      width: 14px; height: 14px;
+      border: 1.5px solid var(--border); border-radius: 50%;
+      flex-shrink: 0; position: relative; transition: border-color .2s;
+    }
+    .cargo-item:has(input:checked) .cargo-dot { border-color: var(--navy); }
+    .cargo-item:has(input:checked) .cargo-dot::after {
+      content: '';
+      position: absolute; top: 2px; left: 2px;
+      width: 6px; height: 6px;
+      border-radius: 50%; background: var(--navy);
+    }
+    .cargo-text { font-size: .79rem; color: var(--text); line-height: 1.3; }
+
+    .hint {
+      font-size: .75rem; color: var(--muted);
+      margin-top: .3rem; line-height: 1.4;
+    }
+    .divider { height: 1px; background: #f0ead8; margin: 1.75rem 0; }
+
+    /* Consentimento */
+    .consent-box {
+      background: var(--navy-lt);
+      border: 1.5px solid rgba(27,58,140,.15);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      display: flex; gap: .75rem; align-items: flex-start;
+    }
+    .consent-box input[type="checkbox"] {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+      accent-color: var(--navy); cursor: pointer;
+    }
+    .consent-text { font-size: .80rem; color: #374151; line-height: 1.55; }
+    .consent-text strong { color: var(--navy); font-weight: 600; }
+
+    /* Navegação entre seções */
+    .nav-btns {
+      display: flex; gap: .75rem; margin-top: 1.75rem;
+    }
+    .btn-back {
+      flex: 1;
+      padding: .85rem;
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem; font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-back:hover { background: var(--navy-lt); }
+    .btn-next, .btn-submit {
+      flex: 2;
+      padding: .9rem;
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2260 100%);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem; font-weight: 600;
+      letter-spacing: .03em;
+      border: none; border-radius: 12px; cursor: pointer;
+      transition: opacity .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(27,58,140,.22);
+      position: relative; overflow: hidden;
+    }
+    .btn-next:hover, .btn-submit:hover {
+      opacity: .92; box-shadow: 0 6px 28px rgba(27,58,140,.32);
+    }
+    .gold-accent { color: var(--gold-lt); margin-right: .3rem; }
+
+    /* Páginas do formulário */
+    .form-page { display: none; }
+    .form-page.active { display: block; }
+
+    /* Success */
+    .success-panel {
+      display: none; text-align: center;
+      padding: 3rem 2.5rem;
+    }
+    .success-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem; font-size: 2rem;
+    }
+    .success-panel h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--navy); margin-bottom: .5rem;
+    }
+    .success-panel p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-lt);
+      border-top: 1px solid #dde3f4;
+      padding: 1.4rem 2.5rem;
+      text-align: center;
+    }
+    .footer p { font-size: .74rem; color: var(--muted); line-height: 1.65; }
+    .footer strong { color: var(--navy); }
+
+    /* Responsivo */
+    @media (max-width: 540px) {
+      .body { padding: 1.75rem 1.25rem 1.5rem; }
+      .header { padding: 2rem 1.25rem 1.75rem; }
+      .footer { padding: 1.2rem 1.25rem; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      .check-grid, .cargo-grid { grid-template-columns: 1fr; }
+      .radio-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="card" id="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"
+         aria-label="Logomarca da LAPI — símbolo Ψ dourado sobre círculo bicolor azul e dourado">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1B3A8C" stroke-width="7"
+              stroke-dasharray="60 18 60 18" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#B8973A" stroke-width="7"
+              stroke-dasharray="60 18 60 18" stroke-linecap="round" transform="rotate(90 60 60)"/>
+      <path d="M60 24 L60 88" stroke="#B8973A" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M47 88 L73 88" stroke="#B8973A" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M60 58 C60 58 38 52 38 36 C38 28 48 22 60 22 C72 22 82 28 82 36 C82 52 60 58 60 58Z"
+            stroke="#B8973A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="17" r="5.5" fill="#B8973A"/>
+    </svg>
+    <div class="header-title">Liga Acadêmica de<br>Psicologia Integrativa</div>
+    <div class="header-sub">LAPI · FASEH</div>
+    <div class="header-tagline">Formulário de Inscrição de Membros · 2026</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body" id="form-body">
+
+    <!-- BARRA DE PROGRESSO -->
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <div class="progress-line" id="progress-line" style="width:0%"></div>
+        <div class="step-dot active" id="dot-1">1</div>
+        <div class="step-dot" id="dot-2">2</div>
+        <div class="step-dot" id="dot-3">3</div>
+        <div class="step-dot" id="dot-4">4</div>
+        <div class="step-dot" id="dot-5">5</div>
+      </div>
+      <div class="progress-labels">
+        <span class="step-lbl">Dados</span>
+        <span class="step-lbl">Vínculo</span>
+        <span class="step-lbl">Cargo</span>
+        <span class="step-lbl">Perfil</span>
+        <span class="step-lbl">Termos</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PÁGINA 1 · DADOS PESSOAIS
+    ══════════════════════════════════════ -->
+    <div class="form-page active" id="page-1">
+      <div class="section-label">Dados Pessoais</div>
+
+      <div class="field-group">
+        <label for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+      </div>
+
+      <div class="field-group">
+        <label for="nascimento">Data de nascimento <span class="req">*</span></label>
+        <input type="date" id="nascimento" name="nascimento" required />
+      </div>
+
+      <div class="row-2 field-group">
+        <div>
+          <label for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(31) 9 0000-0000" required />
+        </div>
+        <div>
+          <label for="email">E-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="seuemail@email.com" required />
+        </div>
+      </div>
+
+      <!-- CONTATO DE EMERGÊNCIA -->
+      <div class="section-label" style="margin-top:1.5rem;">Contato de Emergência</div>
+
+      <div class="row-2 field-group">
+        <div>
+          <label for="emerg-nome">Nome do contato <span class="req">*</span></label>
+          <input type="text" id="emerg-nome" name="emerg_nome" placeholder="Nome completo" required />
+        </div>
+        <div>
+          <label for="emerg-relacao">Relação / Parentesco <span class="req">*</span></label>
+          <select id="emerg-relacao" name="emerg_relacao" required>
+            <option value="" disabled selected>Selecione</option>
+            <option>Mãe / Pai</option>
+            <option>Cônjuge / Companheiro(a)</option>
+            <option>Irmão / Irmã</option>
+            <option>Amigo(a)</option>
+            <option>Outro familiar</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="emerg-tel">Telefone de emergência <span class="req">*</span></label>
+        <input type="tel" id="emerg-tel" name="emerg_tel" placeholder="(31) 9 0000-0000" required />
+      </div>
+
+      <!-- REDES SOCIAIS -->
+      <div class="section-label" style="margin-top:1.5rem;">Redes Sociais</div>
+      <p class="hint" style="margin-bottom:1rem;">Opcional — facilita a conexão entre os membros da LAPI.</p>
+
+      <div class="row-2 field-group">
+        <div>
+          <label for="instagram">Instagram</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">@</span>
+            <input type="text" id="instagram" name="instagram" placeholder="seuusuario" />
+          </div>
+        </div>
+        <div>
+          <label for="linkedin">LinkedIn</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">in/</span>
+            <input type="text" id="linkedin" name="linkedin" placeholder="seuusuario" />
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-next" type="button" onclick="goTo(2)">
+          Próximo → Vínculo Acadêmico
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PÁGINA 2 · VÍNCULO ACADÊMICO
+    ══════════════════════════════════════ -->
+    <div class="form-page" id="page-2">
+      <div class="section-label">Vínculo Acadêmico — FASEH</div>
+
+      <div class="row-3 field-group">
+        <div>
+          <label for="periodo">Período atual <span class="req">*</span></label>
+          <select id="periodo" name="periodo" required>
+            <option value="" disabled selected>Selecione</option>
+            <option>1º Período</option><option>2º Período</option>
+            <option>3º Período</option><option>4º Período</option>
+            <option>5º Período</option><option>6º Período</option>
+            <option>7º Período</option><option>8º Período</option>
+            <option>9º Período</option><option>10º Período</option>
+          </select>
+        </div>
+        <div>
+          <label for="ano-entrada">Ano de entrada na LAPI <span class="req">*</span></label>
+          <select id="ano-entrada" name="ano_entrada" required>
+            <option value="" disabled selected>Ano</option>
+            <option>2026</option><option>2027</option><option>2028</option>
+            <option>2029</option><option>2030</option>
+          </select>
+        </div>
+        <div>
+          <label for="semestre-entrada">Semestre <span class="req">*</span></label>
+          <select id="semestre-entrada" name="semestre_entrada" required>
+            <option value="" disabled selected>Semestre</option>
+            <option>1º Semestre</option>
+            <option>2º Semestre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="matricula">Número de matrícula <span style="font-weight:400;color:var(--muted);">(opcional)</span></label>
+        <input type="text" id="matricula" name="matricula" placeholder="Ex.: 2026001" />
+      </div>
+
+      <div class="field-group">
+        <label>Tipo de vínculo <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-item">
+            <input type="radio" name="vinculo" value="Estudante de Psicologia" required />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Estudante de Psicologia</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="vinculo" value="Estudante de outro curso FASEH" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Outro curso da FASEH</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="vinculo" value="Professor ou Colaborador" />
+            <span class="radio-dot"></span>
+            <span class="radio-text">Professor / Colaborador</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group" id="outro-curso-field" style="display:none;">
+        <label for="outro-curso">Qual curso da FASEH?</label>
+        <input type="text" id="outro-curso" name="outro_curso"
+               placeholder="Ex.: Fisioterapia, Enfermagem, Educação Física…" />
+      </div>
+
+      <div class="section-label" style="margin-top:1.5rem;">Áreas de Interesse Temático na LAPI</div>
+      <p class="hint" style="margin-bottom:1rem;">Escolha quantas quiser — usaremos para formar grupos de estudo e projetos.</p>
+
+      <div class="field-group">
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicologia Clínica e Psicoterápica" /><span class="check-box"></span><span class="check-text">Psicologia Clínica e Psicoterápica</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicologia Organizacional e do Trabalho" /><span class="check-box"></span><span class="check-text">Psicologia Organizacional e do Trabalho</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicologia Escolar e Educacional" /><span class="check-box"></span><span class="check-text">Psicologia Escolar e Educacional</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicologia Social e Comunitária" /><span class="check-box"></span><span class="check-text">Psicologia Social e Comunitária</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Neuropsicologia e Neurociência" /><span class="check-box"></span><span class="check-text">Neuropsicologia e Neurociência</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicologia Positiva e Florescimento" /><span class="check-box"></span><span class="check-text">Psicologia Positiva e Florescimento</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Mindfulness e Práticas Contemplativas" /><span class="check-box"></span><span class="check-text">Mindfulness e Práticas Contemplativas</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Psicoterapia do Trauma e Abordagens Somáticas" /><span class="check-box"></span><span class="check-text">Psicoterapia do Trauma e Abordagens Somáticas</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Pesquisa Científica e Iniciação Científica" /><span class="check-box"></span><span class="check-text">Pesquisa Científica e Iniciação Científica</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Extensão Comunitária e Saúde Mental" /><span class="check-box"></span><span class="check-text">Extensão Comunitária e Saúde Mental</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Comunicação, Design e Redes Sociais" /><span class="check-box"></span><span class="check-text">Comunicação, Design e Redes Sociais</span></label>
+          <label class="check-item"><input type="checkbox" name="area_interesse" value="Eventos Acadêmicos e Organização" /><span class="check-box"></span><span class="check-text">Eventos Acadêmicos e Organização</span></label>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-back" type="button" onclick="goTo(1)">← Voltar</button>
+        <button class="btn-next" type="button" onclick="goTo(3)">Próximo → Cargo na LAPI</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PÁGINA 3 · CARGO NA LAPI
+    ══════════════════════════════════════ -->
+    <div class="form-page" id="page-3">
+      <div class="section-label">Cargo na LAPI</div>
+      <p class="hint" style="margin-bottom:1.1rem;">
+        Selecione o cargo que ocupa ou ocupará na LAPI.
+      </p>
+
+      <div class="field-group">
+        <div class="cargo-grid">
+          <label class="cargo-item"><input type="radio" name="cargo" value="Presidência" required /><span class="cargo-dot"></span><span class="cargo-text">Presidência</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Vice-Presidência" /><span class="cargo-dot"></span><span class="cargo-text">Vice-Presidência</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Secretaria-Geral" /><span class="cargo-dot"></span><span class="cargo-text">Secretaria-Geral</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Tesouraria" /><span class="cargo-dot"></span><span class="cargo-text">Tesouraria</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Marketing e Comunicação" /><span class="cargo-dot"></span><span class="cargo-text">Marketing e Comunicação</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Coordenação de Eventos" /><span class="cargo-dot"></span><span class="cargo-text">Coord. de Eventos</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Coordenação de Cursos e Palestras" /><span class="cargo-dot"></span><span class="cargo-text">Coord. de Cursos e Palestras</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Coordenação de Iniciação Científica" /><span class="cargo-dot"></span><span class="cargo-text">Coord. de Iniciação Científica</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Coordenação de Extensão e Projetos" /><span class="cargo-dot"></span><span class="cargo-text">Coord. de Extensão e Projetos</span></label>
+          <label class="cargo-item"><input type="radio" name="cargo" value="Membro Geral" /><span class="cargo-dot"></span><span class="cargo-text">Membro Geral</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="cargo-justificativa">Por que se identifica com esse cargo?</label>
+        <textarea id="cargo-justificativa" name="cargo_justificativa" rows="2"
+                  placeholder="Descreva brevemente sua motivação para o cargo escolhido…"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="disponibilidade">Disponibilidade por semana</label>
+        <select id="disponibilidade" name="disponibilidade">
+          <option value="" disabled selected>Selecione</option>
+          <option>Até 2 horas</option>
+          <option>2 a 4 horas</option>
+          <option>4 a 6 horas</option>
+          <option>Mais de 6 horas</option>
+        </select>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-back" type="button" onclick="goTo(2)">← Voltar</button>
+        <button class="btn-next" type="button" onclick="goTo(4)">Próximo → Perfil e Habilidades</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PÁGINA 4 · PERFIL E HABILIDADES
+    ══════════════════════════════════════ -->
+    <div class="form-page" id="page-4">
+      <div class="section-label">Perfil e Habilidades</div>
+
+      <div class="divider"></div>
+
+      <!-- SOFT SKILLS -->
+      <div class="section-label">Soft Skills</div>
+
+      <div class="info-box">
+        <div class="info-title">💡 O que são Soft Skills?</div>
+        <strong>Soft skills</strong> são <em>habilidades comportamentais e interpessoais</em> que determinam como uma pessoa se relaciona, comunica e trabalha em equipe — ao contrário das <em>hard skills</em>, que são conhecimentos técnicos aprendidos em cursos e treinamentos.<br><br>
+        Exemplos de soft skills: <strong>comunicação, liderança, empatia, organização, criatividade, resiliência, escuta ativa, trabalho em equipe</strong> e inteligência emocional. Na psicologia e na LAPI, essas habilidades são tão importantes quanto o conhecimento teórico.
+      </div>
+
+      <div class="field-group">
+        <label>Quais soft skills você já possui? <span style="font-weight:400;color:var(--muted);">(escolha as que mais te representam)</span></label>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Comunicação eficaz" /><span class="check-box"></span><span class="check-text">Comunicação eficaz</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Escuta ativa e empatia" /><span class="check-box"></span><span class="check-text">Escuta ativa e empatia</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Liderança e influência" /><span class="check-box"></span><span class="check-text">Liderança e influência</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Trabalho em equipe" /><span class="check-box"></span><span class="check-text">Trabalho em equipe</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Organização e gestão do tempo" /><span class="check-box"></span><span class="check-text">Organização e gestão do tempo</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Criatividade e inovação" /><span class="check-box"></span><span class="check-text">Criatividade e inovação</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Resiliência e autoconhecimento" /><span class="check-box"></span><span class="check-text">Resiliência e autoconhecimento</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Inteligência emocional" /><span class="check-box"></span><span class="check-text">Inteligência emocional</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Pensamento crítico" /><span class="check-box"></span><span class="check-text">Pensamento crítico</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Proatividade e iniciativa" /><span class="check-box"></span><span class="check-text">Proatividade e iniciativa</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Flexibilidade e adaptabilidade" /><span class="check-box"></span><span class="check-text">Flexibilidade e adaptabilidade</span></label>
+          <label class="check-item"><input type="checkbox" name="soft_skill" value="Gestão de conflitos" /><span class="check-box"></span><span class="check-text">Gestão de conflitos</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="habilidades-tecnicas">Experiências e habilidades técnicas relevantes (hard skills)</label>
+        <textarea id="habilidades-tecnicas" name="habilidades_tecnicas" rows="2"
+                  placeholder="Ex.: design gráfico, edição de vídeo, pesquisa acadêmica, Excel, redes sociais, voluntariado…"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- DESENVOLVIMENTO -->
+      <div class="section-label">Desenvolvimento Profissional e Pessoal</div>
+
+      <div class="field-group">
+        <label for="desenvolver">Qual habilidade você gostaria de desenvolver na LAPI? <span class="req">*</span></label>
+        <textarea id="desenvolver" name="desenvolver" rows="2"
+                  placeholder="Pode ser uma soft skill, uma área da psicologia, uma competência profissional ou um objetivo pessoal…" required></textarea>
+        <div class="hint">Essa informação ajuda a LAPI a criar atividades mais alinhadas com o que os membros buscam.</div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-back" type="button" onclick="goTo(3)">← Voltar</button>
+        <button class="btn-next" type="button" onclick="goTo(5)">Próximo → Consentimento</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PÁGINA 5 · CONSENTIMENTO
+    ══════════════════════════════════════ -->
+    <div class="form-page" id="page-5">
+      <div class="section-label">Consentimento e Compromisso</div>
+
+      <div class="consent-box" style="margin-bottom:1rem;">
+        <input type="checkbox" id="consent-estatuto" required />
+        <div class="consent-text">
+          Declaro que li e concordo com o <strong>Estatuto da Liga Acadêmica de Psicologia Integrativa — LAPI/FASEH</strong>
+          e me comprometo a participar ativamente das atividades da liga, colaborar com ética e respeito,
+          e cumprir as responsabilidades inerentes à minha função como membro.
+        </div>
+      </div>
+
+      <div class="consent-box" style="margin-bottom:1rem;">
+        <input type="checkbox" id="consent-lgpd" required />
+        <div class="consent-text">
+          Autorizo o uso dos meus dados pessoais para fins de gestão interna da LAPI,
+          comunicação entre membros e organização de atividades, em conformidade com a
+          <strong>LGPD (Lei nº 13.709/2018)</strong>. Meus dados não serão compartilhados com terceiros
+          sem meu consentimento.
+        </div>
+      </div>
+
+      <div class="consent-box">
+        <input type="checkbox" id="consent-taxa" required />
+        <div class="consent-text">
+          Estou ciente de que a participação como membro da LAPI implica o pagamento da
+          <strong>contribuição mensal de R$ 20,00</strong>, conforme previsto no Estatuto,
+          destinada à manutenção e às atividades da liga.
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-back" type="button" onclick="goTo(4)">← Voltar</button>
+        <button class="btn-next btn-submit" type="button" onclick="handleSubmit()">
+          <span class="gold-accent">✦</span> Enviar inscrição
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <!-- SUCESSO -->
+  <div class="success-panel" id="success-panel">
+    <div class="success-icon">✓</div>
+    <h2>Inscrição enviada!</h2>
+    <p>
+      Obrigada pelo interesse em fazer parte da<br>
+      <strong style="color:var(--navy)">Liga Acadêmica de Psicologia Integrativa — LAPI/FASEH</strong>.<br><br>
+      Sua solicitação foi recebida. A diretoria entrará em contato em breve<br>
+      pelo e-mail e WhatsApp informados.<br><br>
+      <em style="color:var(--gold)">Integrativa · Reflexiva · Transformadora · Interdisciplinar</em>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>
+      <strong>Liga Acadêmica de Psicologia Integrativa — LAPI/FASEH</strong><br>
+      Diretoria 2026 · Presidência: Patricia Faccio · Vice-Presidência: Ana Paula Lamounier<br>
+      Marketing: Flaysa Mansur · Ketlen Sena · Secretaria-Geral: Renata Silva<br>
+      Coord. Institucional: Prof.ª Gisele Moraes Silveira Guilhermino · Mentor: Prof. Welder Vicente<br><br>
+      📧 lapi.faseh@gmail.com &nbsp;·&nbsp; 📷 @lapi.faseh &nbsp;·&nbsp; 📍 FASEH — Vespasiano, MG
+    </p>
+  </div>
+
+</div><!-- /card -->
+
+<script>
+  let currentPage = 1;
+  const totalPages = 5;
+
+  // Progresso visual
+  function updateProgress(page) {
+    const pct = [(0),(25),(50),(75),(100)][page - 1];
+    document.getElementById('progress-line').style.width = pct + '%';
+    for (let i = 1; i <= totalPages; i++) {
+      const dot = document.getElementById('dot-' + i);
+      dot.classList.remove('active', 'done');
+      if (i < page) dot.classList.add('done');
+      else if (i === page) dot.classList.add('active');
+    }
+  }
+
+  function goTo(page) {
+    // Validação mínima antes de avançar
+    if (page > currentPage) {
+      const currentEl = document.getElementById('page-' + currentPage);
+      const requiredFields = currentEl.querySelectorAll('[required]');
+      let ok = true;
+      requiredFields.forEach(el => {
+        el.style.borderColor = '';
+        if (el.type === 'checkbox') {
+          if (!el.checked) ok = false;
+        } else if (el.type === 'radio') {
+          const group = currentEl.querySelectorAll(`input[name="${el.name}"]`);
+          if (![...group].some(r => r.checked)) ok = false;
+        } else if (!el.value.trim()) {
+          ok = false;
+          el.style.borderColor = '#DC2626';
+          el.addEventListener('input', () => el.style.borderColor = '', {once:true});
+        }
+      });
+      if (!ok) {
+        const firstErr = currentEl.querySelector('[style*="DC2626"]');
+        if (firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+      }
+    }
+    document.getElementById('page-' + currentPage).classList.remove('active');
+    currentPage = page;
+    document.getElementById('page-' + currentPage).classList.add('active');
+    updateProgress(currentPage);
+    document.getElementById('card').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // Mostrar campo "outro curso"
+  document.querySelectorAll('input[name="vinculo"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const f = document.getElementById('outro-curso-field');
+      f.style.display = this.value === 'Estudante de outro curso FASEH' ? 'block' : 'none';
+    });
+  });
+
+  // Máscara telefone genérica
+  function maskTel(el) {
+    el.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,11);
+      if (v.length > 10) v = v.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/,'($1) $2 $3-$4');
+      else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d*)/,'($1) $2');
+      this.value = v;
+    });
+  }
+  maskTel(document.getElementById('telefone'));
+  maskTel(document.getElementById('emerg-tel'));
+
+  // Envio real ao Formspree
+  async function handleSubmit() {
+    // 1. Validar checkboxes da página 5
+    const page5 = document.getElementById('page-5');
+    const checks = page5.querySelectorAll('input[type="checkbox"][required]');
+    let ok = true;
+    checks.forEach(c => {
+      if (!c.checked) { ok = false; c.closest('.consent-box').style.borderColor = '#DC2626'; }
+      else c.closest('.consent-box').style.borderColor = '';
+    });
+    if (!ok) return;
+
+    // 2. Coletar todos os dados do formulário
+    const data = {};
+
+    // Campos de texto / select / textarea
+    document.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+      if (!el.name) return;
+      if (el.type === 'checkbox' || el.type === 'radio') return; // tratados abaixo
+      if (el.value && el.value.trim()) data[el.name] = el.value.trim();
+    });
+
+    // Checkboxes múltiplos (áreas, soft skills)
+    ['area_interesse', 'soft_skill'].forEach(name => {
+      const vals = [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => c.value);
+      data[name] = vals.length ? vals.join(', ') : '(nenhuma selecionada)';
+    });
+
+    // Radios simples
+    ['vinculo', 'cargo'].forEach(name => {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      if (el) data[name] = el.value;
+    });
+
+    // Consentimentos
+    data['consentimento_estatuto']    = document.getElementById('consent-estatuto').checked ? 'Sim' : 'Não';
+    data['consentimento_lgpd']        = document.getElementById('consent-lgpd').checked ? 'Sim' : 'Não';
+    data['consentimento_taxa_mensal'] = document.getElementById('consent-taxa').checked ? 'Sim' : 'Não';
+
+    // Instagram e LinkedIn com prefixo limpo
+    if (data['instagram']) data['instagram'] = '@' + data['instagram'].replace(/^@/, '');
+    if (data['linkedin'])  data['linkedin']  = 'linkedin.com/in/' + data['linkedin'].replace(/^(linkedin\.com\/in\/)?/, '');
+
+    // 3. Enviar ao Formspree
+    const btnSubmit = document.querySelector('.btn-submit');
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Enviando…';
+
+    try {
+      const response = await fetch('https://formspree.io/f/xwvjyzjp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        document.getElementById('form-body').style.display = 'none';
+        document.getElementById('success-panel').style.display = 'block';
+        document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const err = await response.json();
+        alert('Erro ao enviar: ' + (err.error || 'Tente novamente.'));
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<span class="gold-accent">✦</span> Enviar inscrição';
+      }
+    } catch (e) {
+      alert('Sem conexão com a internet. Verifique sua conexão e tente novamente.');
+      btnSubmit.disabled = false;
+      btnSubmit.innerHTML = '<span class="gold-accent">✦</span> Enviar inscrição';
+    }
+  }
+
+  // Init
+  updateProgress(1);
+</script>
+</body>
+</html>
