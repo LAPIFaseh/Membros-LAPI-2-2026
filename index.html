@@ -904,7 +904,7 @@
   maskTel(document.getElementById('telefone'));
   maskTel(document.getElementById('emerg-tel'));
 
-  // Envio real ao Formspree
+  // Envio para Google Sheets via Apps Script
   async function handleSubmit() {
     // 1. Validar checkboxes da página 5
     const page5 = document.getElementById('page-5');
@@ -947,28 +947,29 @@
     if (data['instagram']) data['instagram'] = '@' + data['instagram'].replace(/^@/, '');
     if (data['linkedin'])  data['linkedin']  = 'linkedin.com/in/' + data['linkedin'].replace(/^(linkedin\.com\/in\/)?/, '');
 
-    // 3. Enviar ao Formspree
+    // 3. Enviar ao Google Sheets
     const btnSubmit = document.querySelector('.btn-submit');
     btnSubmit.disabled = true;
     btnSubmit.textContent = 'Enviando…';
 
     try {
-      const response = await fetch('https://formspree.io/f/xwvjyzjp', {
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKygJNqFSrgXJU6Mb4io2StrXynr-VkeL62SP72MatDAL5xk-Dhp6Qi4QtC2h3vSb5FA/exec';
+
+      // Envio via FormData — compatível com Google Apps Script sem CORS
+      const formData = new FormData();
+      Object.keys(data).forEach(key => formData.append(key, data[key]));
+
+      await fetch(SCRIPT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        mode: 'no-cors',
+        body: formData
       });
 
-      if (response.ok) {
-        document.getElementById('form-body').style.display = 'none';
-        document.getElementById('success-panel').style.display = 'block';
-        document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        const err = await response.json();
-        alert('Erro ao enviar: ' + (err.error || 'Tente novamente.'));
-        btnSubmit.disabled = false;
-        btnSubmit.innerHTML = '<span class="gold-accent">✦</span> Enviar inscrição';
-      }
+      // Se chegou aqui sem lançar erro, consideramos sucesso
+      document.getElementById('form-body').style.display = 'none';
+      document.getElementById('success-panel').style.display = 'block';
+      document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
     } catch (e) {
       alert('Sem conexão com a internet. Verifique sua conexão e tente novamente.');
       btnSubmit.disabled = false;
